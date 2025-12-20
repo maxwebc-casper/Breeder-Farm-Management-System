@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Edit Department</h1>
+    
+    <div class="error_text">
+        {% if obj.errors | length > 0 %}
+            {% for error in obj.errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div>
+        <form action="manage?action=update&pkval={{ obj.data[0][obj.pk] }}" method="POST">
+            Department Name:<br>
+            <input type="text" name="Dept_Name" value="{{ obj.data[0].Dept_Name }}" />
+            <br>
+            <br>
+            <input type="submit" value="Submit" />
+        </form>
+
+        <div>
+            <br><br>
+            <a href="manage?pkval={{ obj.data[0][obj.pk] }}&action=delete">Delete this Department</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Add Hatchery Record</h1>
+    
+    <div class="error_text">
+        {% if obj.errors | length > 0 %}
+            {% for error in obj.errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div>
+        <form action="manage?action=insert" method="POST">
+            Hatchery ID:<br>
+            <input type="text" name="Hatchery_ID" value="{{ obj.data[0].Hatchery_ID }}" />
+            <br>
+
+            Date:<br>
+            <input type="date" name="Date" value="{{ obj.data[0].Date }}" />
+            <br>
+
+            Week Age:<br>
+            <input type="number" name="Week_Age" value="{{ obj.data[0].Week_Age }}" />
+            <br>
+
+            Source House:<br>
+            <select name="House_ID">
+                <option value="">-- Select House --</option>
+                {% for house in obj.houses %}
+                    {% if obj.data[0].House_ID == house.House_ID %}
+                        <option selected="true" value="{{ house.House_ID }}">{{ house.House_Name }}</option>
+                    {% else %}
+                        <option value="{{ house.House_ID }}">{{ house.House_Name }}</option>
+                    {% endif %}
+                {% endfor %}  
+            </select>
+            <br>
+
+            <h3>Egg Data</h3>
+
+            Eggs Received:<br>
+            <input type="number" name="Eggs_Received" value="{{ obj.data[0].Eggs_Received or 0 }}" />
+            <br>
+
+            Eggs Set:<br>
+            <input type="number" name="Eggs_Set" value="{{ obj.data[0].Eggs_Set or 0 }}" />
+            <br>
+
+            Eggs Fertile:<br>
+            <input type="number" name="Eggs_Fertile" value="{{ obj.data[0].Eggs_Fertile or 0 }}" />
+            <br>
+
+            Eggs Hatched:<br>
+            <input type="number" name="Eggs_Hatched" value="{{ obj.data[0].Eggs_Hatched or 0 }}" />
+            <br>
+
+            Chicks Produced:<br>
+            <input type="number" name="Chicks_Produced" value="{{ obj.data[0].Chicks_Produced or 0 }}" />
+            <br>
+
+            Notes:<br>
+            <textarea name="Notes">{{ obj.data[0].Notes }}</textarea>
+            <br>
+            <br>
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Main menu</h1>
+    <div id="menumsg">
+        Hello, {{ me.name }} ({{ me.uid }}, {{ me.role }})
+        {% if me.House_Name %} - {{ me.House_Name }}{% endif %}
+    </div>
+    <br><br>
+
+    <h3>Production</h3>
+    <a href="/inputs/manage">Daily Inputs</a><br>
+    <a href="/outputs/manage">Egg Production</a><br>
+    <a href="/hatchery/manage">Hatchery</a><br>
+    <a href="/charts">Charts</a><br>
+    <br>
+
+    {% if me.role == 'admin' %}
+    <h3>Administration</h3>
+    <a href="/users/manage">Manage Users</a><br>
+    <a href="/houses/manage">Manage Houses</a><br>
+    <a href="/employee/manage">Manage Employees</a><br>
+    <a href="/dept/manage">Manage Departments</a><br>
+    <br>
+    {% endif %}
+    
+    <a href="/logout">Logout</a><br>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Hatchery Records</h1>
+    
+    <br>
+
+    <div>
+        {% if me.role == 'admin' %}
+        <div> <a href="manage?pkval=new">Create new</a> </div>
+        {% endif %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Edit</th>
+                    <th>Hatchery ID</th>
+                    <th>Date</th>
+                    <th>Week Age</th>
+                    <th>House</th>
+                    <th>Eggs Set</th>
+                    <th>Chicks Produced</th>
+                    <th>Hatch %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in obj.data %}
+                <tr>
+                    <td><a href="manage?pkval={{ row[obj.pk] }}">Edit</a></td>
+                    <td>{{ row.Hatchery_ID }}</td>
+                    <td>{{ row.Date }}</td>
+                    <td>{{ row.Week_Age or '-' }}</td>
+                    <td>{{ row.House_Name or '-' }}</td>
+                    <td>{{ row.Eggs_Set or 0 }}</td>
+                    <td>{{ row.Chicks_Produced or 0 }}</td>
+                    <td>{% if row.Hatch_Pct %}{{ '%.2f'|format(row.Hatch_Pct) }}%{% else %}-{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

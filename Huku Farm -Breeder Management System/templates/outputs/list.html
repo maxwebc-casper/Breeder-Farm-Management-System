@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Egg Production (Outputs)</h1>
+    
+    <br>
+    
+    <div class="house-tabs">
+        <a href="manage" {% if not selected_house %}class="active"{% endif %}>All Houses</a>
+        {% for h in obj.houses %}
+        <a href="manage?house_id={{ h.House_ID }}" {% if selected_house|string == h.House_ID|string %}class="active"{% endif %}>{{ h.House_Name }}</a>
+        {% endfor %}
+    </div>
+    
+    <br>
+
+    <div>
+        <div> <a href="manage?pkval=new">Create new</a> </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Edit</th>
+                    <th>House</th>
+                    <th>Date</th>
+                    <th>Age</th>
+                    <th>HE</th>
+                    <th>B-Grade</th>
+                    <th>Total</th>
+                    <th>Hen Housed %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in obj.data %}
+                <tr>
+                    <td><a href="manage?pkval={{ row[obj.pk] }}">Edit</a></td>
+                    <td>{{ row.House_Name }}</td>
+                    <td>{{ row.Date }}</td>
+                    <td>{{ row.Age or '-' }}</td>
+                    <td>{{ row.Hatching_Eggs or 0 }}</td>
+                    <td>{{ row.B_Grade or 0 }}</td>
+                    <td>{{ row.Total_Eggs or 0 }}</td>
+                    <td>{% if row.Hen_Housed_Pct %}{{ '%.2f'|format(row.Hen_Housed_Pct) }}%{% else %}-{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

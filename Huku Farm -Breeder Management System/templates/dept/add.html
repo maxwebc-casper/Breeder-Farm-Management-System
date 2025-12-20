@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Add Department</h1>
+    
+    <div class="error_text">
+        {% if obj.errors | length > 0 %}
+            {% for error in obj.errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div>
+        <form action="manage?action=insert" method="POST">
+            Department Name:<br>
+            <input type="text" name="Dept_Name" value="{{ obj.data[0].Dept_Name }}" />
+            <br>
+            <br>
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+{% endblock %}

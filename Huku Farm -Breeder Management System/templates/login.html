@@ -1,0 +1,26 @@
+{% extends "loginbase.html" %}
+
+{% block content %}
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Huku Farm</h1>
+            <p class="subtitle">Breeder Management System</p>
+            
+            {% if msg %}
+            <div id="loginmsg">
+                {{ msg }}
+            </div>
+            {% endif %}
+            
+            <form action="login" method="POST">
+                Email:<br>
+                <input type="text" name="email" value="admin@hukufarm.com"/><br><br>
+                
+                Password:<br>
+                <input type="password" name="password" value="admin123" /><br><br>
+                
+                <input type="submit" value="Login"/>
+            </form>
+        </div>
+    </div>
+{% endblock %}

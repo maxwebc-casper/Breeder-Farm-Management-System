@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>House Inputs (Feed and Mortality)</h1>
+    
+    <br>
+    
+    <div class="house-tabs">
+        <a href="manage" {% if not selected_house %}class="active"{% endif %}>All Houses</a>
+        {% for h in obj.houses %}
+        <a href="manage?house_id={{ h.House_ID }}" {% if selected_house|string == h.House_ID|string %}class="active"{% endif %}>{{ h.House_Name }}</a>
+        {% endfor %}
+    </div>
+    
+    <br>
+
+    <div>
+        <div> <a href="manage?pkval=new">Create new</a> </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Edit</th>
+                    <th>House</th>
+                    <th>Date</th>
+                    <th>Age</th>
+                    <th>Feed</th>
+                    <th>Pullet Mort</th>
+                    <th>Pullet Remaining</th>
+                    <th>Cockrel Mort</th>
+                    <th>Cockrel Remaining</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in obj.data %}
+                <tr>
+                    <td><a href="manage?pkval={{ row[obj.pk] }}">Edit</a></td>
+                    <td>{{ row.House_Name }}</td>
+                    <td>{{ row.Date }}</td>
+                    <td>{{ row.Age or '-' }}</td>
+                    <td>{{ row.Feed or '-' }}</td>
+                    <td>{{ row.Pullet_Mort or 0 }}</td>
+                    <td>{{ row.Pullet_Remaining or '-' }}</td>
+                    <td>{{ row.Cockrel_Mort or 0 }}</td>
+                    <td>{{ row.Cockrel_Remaining or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

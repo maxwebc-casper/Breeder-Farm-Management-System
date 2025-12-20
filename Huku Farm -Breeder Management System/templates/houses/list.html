@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Houses</h1>
+    
+    <br><br>
+
+    <div>
+        <div> <a href="manage?pkval=new">Create new</a> </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Edit</th>
+                    <th>House ID</th>
+                    <th>House Name</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in obj.data %}
+                <tr>
+                    <td><a href="manage?pkval={{ row[obj.pk] }}">Edit</a></td>
+                    <td>{{ row.House_ID }}</td>
+                    <td>{{ row.House_Name }}</td>
+                    <td>{{ row.Location or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

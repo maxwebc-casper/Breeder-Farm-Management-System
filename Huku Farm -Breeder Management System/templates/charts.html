@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Performance Charts</h1>
+    
+    <br>
+    
+    <div>
+        Metric:
+        <select id="metric">
+            {% for m in metrics %}
+            <option value="{{ m.value }}">{{ m.label }}</option>
+            {% endfor %}
+        </select>
+        
+        House:
+        <select id="house">
+            <option value="ALL">All Houses</option>
+            {% for h in houses %}
+            <option value="{{ h.House_ID }}">{{ h.House_Name }}</option>
+            {% endfor %}
+        </select>
+        
+        <button onclick="loadChart()">Update Chart</button>
+    </div>
+    
+    <br><br>
+    
+    <div style="width: 100%; height: 400px;">
+        <canvas id="chart"></canvas>
+    </div>
+    
+    <script>
+    let chart = null;
+    
+    async function loadChart() {
+        const metric = document.getElementById('metric').value;
+        const house = document.getElementById('house').value;
+        
+        const res = await fetch('/api/chart-data?metric=' + metric + '&house_id=' + house);
+        const data = await res.json();
+        
+        if (chart) chart.destroy();
+        
+        chart = new Chart(document.getElementById('chart'), {
+            type: 'line',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: false }
+                }
+            }
+        });
+    }
+    
+    loadChart();
+    </script>
+{% endblock %}

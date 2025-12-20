@@ -1,0 +1,13 @@
+<html>
+    <head>
+        {% if title %}
+        <title>{{ title }} - Huku Farm</title>
+        {% else %}
+        <title>Huku Farm - Login</title>
+        {% endif %}
+        <link rel="stylesheet" type="text/css" href="/static/style.css">
+    </head>
+    <body>
+        {% block content %}{% endblock %}
+    </body>
+</html>

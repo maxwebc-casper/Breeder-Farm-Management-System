@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Edit Egg Production Record</h1>
+    
+    <div class="error_text">
+        {% if obj.errors | length > 0 %}
+            {% for error in obj.errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div>
+        <form action="manage?action=update&pkval={{ obj.data[0][obj.pk] }}" method="POST">
+            House:<br>
+            <select name="House_ID">
+                {% for house in obj.houses %}
+                    {% if obj.data[0].House_ID == house.House_ID %}
+                        <option selected="true" value="{{ house.House_ID }}">{{ house.House_Name }}</option>
+                    {% else %}
+                        <option value="{{ house.House_ID }}">{{ house.House_Name }}</option>
+                    {% endif %}
+                {% endfor %}  
+            </select>
+            <br>
+
+            Date:<br>
+            <input type="date" name="Date" value="{{ obj.data[0].Date }}" />
+            <br>
+
+            Age (Week):<br>
+            <input type="number" name="Age" value="{{ obj.data[0].Age }}" />
+            <br>
+
+            <h3>Egg Categories</h3>
+            
+            Hatching Eggs (HE):<br>
+            <input type="number" name="Hatching_Eggs" value="{{ obj.data[0].Hatching_Eggs or 0 }}" />
+            <br>
+
+            B-Grade:<br>
+            <input type="number" name="B_Grade" value="{{ obj.data[0].B_Grade or 0 }}" />
+            <br>
+
+            Mis-Shaped:<br>
+            <input type="number" name="Mis_Shaped" value="{{ obj.data[0].Mis_Shaped or 0 }}" />
+            <br>
+
+            Large Eggs:<br>
+            <input type="number" name="Large_Eggs" value="{{ obj.data[0].Large_Eggs or 0 }}" />
+            <br>
+
+            Floor Eggs:<br>
+            <input type="number" name="Floor_Eggs" value="{{ obj.data[0].Floor_Eggs or 0 }}" />
+            <br>
+
+            Small Eggs:<br>
+            <input type="number" name="Small_Eggs" value="{{ obj.data[0].Small_Eggs or 0 }}" />
+            <br>
+
+            Chipped Eggs:<br>
+            <input type="number" name="Chipped_Eggs" value="{{ obj.data[0].Chipped_Eggs or 0 }}" />
+            <br>
+
+            Cracked Eggs:<br>
+            <input type="number" name="Cracked_Eggs" value="{{ obj.data[0].Cracked_Eggs or 0 }}" />
+            <br>
+
+            Bin Eggs:<br>
+            <input type="number" name="Bin_Eggs" value="{{ obj.data[0].Bin_Eggs or 0 }}" />
+            <br>
+
+            Plastic/Dirty:<br>
+            <input type="number" name="Plastic_Dirty" value="{{ obj.data[0].Plastic_Dirty or 0 }}" />
+            <br>
+
+            Soft Shelled:<br>
+            <input type="number" name="Soft_Shelled" value="{{ obj.data[0].Soft_Shelled or 0 }}" />
+            <br>
+
+            Egg Weight (g):<br>
+            <input type="number" step="0.01" name="Egg_Weight_g" value="{{ obj.data[0].Egg_Weight_g }}" />
+            <br>
+            <br>
+            <input type="submit" value="Submit" />
+        </form>
+
+        {% if me.role == 'admin' %}
+        <div>
+            <br><br>
+            <a href="manage?pkval={{ obj.data[0][obj.pk] }}&action=delete">Delete this Record</a>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

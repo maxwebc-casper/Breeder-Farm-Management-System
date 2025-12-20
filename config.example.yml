@@ -1,0 +1,19 @@
+# Database Configuration
+# Copy this file to config.yml and update with your credentials
+
+
+db:
+  host: localhost
+  user: your_username
+  pw: your_password
+  db: huku_farm
+
+tables:
+  user: maxweb_users
+  houses: maxweb_houses
+  house_inputs: maxweb_house_inputs
+  house_outputs: maxweb_house_outputs
+  hatchery: maxweb_hatchery
+  ross308_standards: maxweb_ross308_standards
+  employee: maxweb_employee
+  dept: maxweb_dept
